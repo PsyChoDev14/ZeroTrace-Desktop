@@ -103,7 +103,7 @@ const ConnectionDialComponent: React.FC<ConnectionDialProps> = ({
       {/* 1. Ambient Breathing Aura Halo */}
       <div
         className={`absolute inset-2 rounded-full filter blur-3xl transition-all duration-700 pointer-events-none ${
-          isConnected || isConnecting ? 'breathing-halo' : 'opacity-10'
+          isConnecting ? 'breathing-halo' : isConnected ? 'opacity-30' : 'opacity-10'
         }`}
         style={{ backgroundColor: haloBg }}
       />
@@ -181,17 +181,11 @@ const ConnectionDialComponent: React.FC<ConnectionDialProps> = ({
           </g>
         )}
 
-        {/* CONNECTED: slow ambient aurora drift — SVG-native animateTransform */}
+        {/* CONNECTED: static aurora ring. Deliberately not animated: the app sits connected for hours,
+            and a rotating blur-filtered ring (plus a breathing blurred halo) kept the GPU redrawing
+            every frame, even with the window hidden in the tray. Motion is kept for Connecting only. */}
         {isConnected && (
-          <g filter="url(#neonGlow)">
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              from="0 104 104"
-              to="360 104 104"
-              dur="8s"
-              repeatCount="indefinite"
-            />
+          <g filter="url(#neonGlow)" transform="rotate(-90 104 104)">
             <circle
               cx="104" cy="104" r="94"
               fill="none"

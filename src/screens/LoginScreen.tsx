@@ -160,7 +160,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               borderRadius: '50%',
               background: 'conic-gradient(from 0deg,rgba(0,229,255,.35),rgba(84,104,255,.05),rgba(84,104,255,.4),rgba(0,229,255,.05),rgba(0,229,255,.35))',
               filter: 'blur(16px)',
-              animation: 'ambientDrift 8s linear infinite',
             }}
           />
           <span

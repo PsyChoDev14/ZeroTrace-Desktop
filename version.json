@@ -1,17 +1,17 @@
 {
-  "version": "1.6.1",
-  "versionCode": 33,
-  "releaseDate": "2026-11-15",
+  "version": "1.6.2",
+  "versionCode": 34,
+  "releaseDate": "2026-12-11",
   "changelog": [
-    "Fixed the app closing right after opening when 'Auto-Connect on Launch' is turned on",
-    "Fixed a crash when using Connect / Disconnect from the system tray menu"
+    "Much lower GPU and battery use while connected: the connection dial no longer animates once you're connected",
+    "Lighter sign-in screen background"
   ],
   "windows": {
-    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.1/ZeroTrace_1.6.1_x64-setup.exe",
+    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.2/ZeroTrace_1.6.2_x64-setup.exe",
     "sha256": ""
   },
   "macos": {
-    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.1/ZeroTrace_1.6.1_aarch64.dmg",
+    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.2/ZeroTrace_1.6.2_aarch64.dmg",
     "sha256": ""
   }
 }
