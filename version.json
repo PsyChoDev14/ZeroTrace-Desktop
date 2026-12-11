@@ -1,17 +1,17 @@
 {
-  "version": "1.6.2",
-  "versionCode": 34,
+  "version": "1.6.3",
+  "versionCode": 35,
   "releaseDate": "2026-12-11",
   "changelog": [
     "Much lower GPU and battery use while connected: the connection dial no longer animates once you're connected",
     "Lighter sign-in screen background"
   ],
   "windows": {
-    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.2/ZeroTrace_1.6.2_x64-setup.exe",
+    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.3/ZeroTrace_1.6.3_x64-setup.exe",
     "sha256": ""
   },
   "macos": {
-    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.2/ZeroTrace_1.6.2_aarch64.dmg",
+    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.3/ZeroTrace_1.6.3_aarch64.dmg",
     "sha256": ""
   }
 }

@@ -63,23 +63,27 @@ jobs:
         run: |
           mkdir -p src-tauri/binaries
           
+          # Windows runners no longer ship unzip; 7z is preinstalled. `7z e` extracts without folder paths.
+          # --fail makes a bad download stop the build here instead of failing later on a broken zip.
+          dl() { curl -fL --retry 3 --retry-delay 5 -o "$1" "$2"; }
+
           # 1. Fetch Wintun DLL
-          curl -L -o wintun.zip https://www.wintun.net/builds/wintun-0.14.1.zip
-          unzip -q -o wintun.zip "wintun/bin/amd64/wintun.dll" -d .
-          cp wintun/bin/amd64/wintun.dll src-tauri/binaries/
-          rm -rf wintun wintun.zip
-          
+          dl wintun.zip https://www.wintun.net/builds/wintun-0.14.1.zip
+          7z e -y wintun.zip "wintun/bin/amd64/wintun.dll" -osrc-tauri/binaries
+          rm -f wintun.zip
+
           # 2. Fetch Xray Windows 64-bit Core
-          curl -L -o xray.zip https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-windows-64.zip
-          unzip -q -o xray.zip xray.exe -d src-tauri/binaries/
+          dl xray.zip https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-windows-64.zip
+          7z e -y xray.zip xray.exe -osrc-tauri/binaries
           rm -f xray.zip
 
           # 3. Fetch Sing-box Windows 64-bit Core for Gigabit Line-Rate Wintun TUN
-          curl -L -o sing-box.zip https://github.com/SagerNet/sing-box/releases/download/v1.14.0/sing-box-1.14.0-windows-amd64.zip
-          unzip -q -o sing-box.zip "sing-box-1.14.0-windows-amd64/sing-box.exe" "sing-box-1.14.0-windows-amd64/libcronet.dll" -d .
-          mv sing-box-1.14.0-windows-amd64/sing-box.exe src-tauri/binaries/sing-box.exe
-          mv sing-box-1.14.0-windows-amd64/libcronet.dll src-tauri/binaries/libcronet.dll
-          rm -rf sing-box-1.14.0-windows-amd64 sing-box.zip
+          dl sing-box.zip https://github.com/SagerNet/sing-box/releases/download/v1.14.0/sing-box-1.14.0-windows-amd64.zip
+          7z e -y sing-box.zip "sing-box-1.14.0-windows-amd64/sing-box.exe" "sing-box-1.14.0-windows-amd64/libcronet.dll" -osrc-tauri/binaries
+          rm -f sing-box.zip
+
+          ls -la src-tauri/binaries
+          test -f src-tauri/binaries/wintun.dll && test -f src-tauri/binaries/xray.exe && test -f src-tauri/binaries/sing-box.exe && test -f src-tauri/binaries/libcronet.dll
 
       - name: Sync App Version from Tag
         shell: bash
