@@ -181,6 +181,18 @@ const si: Record<string, string> = {
   'Installing update…': 'Update එක install කරනවා…',
   'Restarting ZeroTrace…': 'ZeroTrace restart කරනවා…',
   'Preparing update…': 'Update එක ලෑස්ති කරනවා…',
+  'How is ZeroTrace working for you?': 'ZeroTrace එක කොහොමද වැඩ කරන්නේ?',
+  'Request a feature': 'අලුත් feature එකක් ඉල්ලන්න',
+  'What should ZeroTrace do that it doesn\'t do today?': 'ZeroTrace එකට අලුතෙන් මොනවද ඕනේ?',
+  'Describe your idea': 'ඔයාගේ idea එක ලියන්න',
+  'What should we fix?': 'අපි හදන්න ඕනේ මොනවද?',
+  'Anything to add? (optional)': 'තව කියන්න දෙයක් තියෙනවද? (optional)',
+  'Opens WhatsApp with your message ready to send to our team.': 'WhatsApp එක open වෙනවා, message එක ලෑස්තියි. යවන්න විතරයි තියෙන්නේ.',
+  'Don\'t ask again': 'ආයෙ අහන්න එපා',
+  'Send': 'යවන්න',
+  'Rate ZeroTrace': 'ZeroTrace එක Rate කරන්න',
+  'Tell us how it is working for you': 'වැඩ කරන විදිහ අපිට කියන්න',
+  'Send your idea to the ZeroTrace team': 'ඔයාගේ idea එක අපේ team එකට යවන්න',
 };
 
 const ta: Record<string, string> = {
@@ -352,6 +364,18 @@ const ta: Record<string, string> = {
   'Installing update…': 'Update install ஆகுது…',
   'Restarting ZeroTrace…': 'ZeroTrace restart ஆகுது…',
   'Preparing update…': 'Update ரெடி பண்ணுது…',
+  'How is ZeroTrace working for you?': 'ZeroTrace எப்படி வேலை செய்யுது?',
+  'Request a feature': 'புது feature கேளுங்க',
+  'What should ZeroTrace do that it doesn\'t do today?': 'ZeroTrace-ல புதுசா என்ன வேணும்?',
+  'Describe your idea': 'உங்க idea-வை எழுதுங்க',
+  'What should we fix?': 'நாங்க எதை சரி பண்ணணும்?',
+  'Anything to add? (optional)': 'வேற ஏதாவது சொல்லணுமா? (optional)',
+  'Opens WhatsApp with your message ready to send to our team.': 'WhatsApp open ஆகும், message ரெடியா இருக்கும். அனுப்புனா போதும்.',
+  'Don\'t ask again': 'மறுபடி கேட்காதீங்க',
+  'Send': 'அனுப்பு',
+  'Rate ZeroTrace': 'ZeroTrace-ஐ Rate பண்ணுங்க',
+  'Tell us how it is working for you': 'எப்படி வேலை செய்யுதுன்னு சொல்லுங்க',
+  'Send your idea to the ZeroTrace team': 'உங்க idea-வை எங்க team-க்கு அனுப்புங்க',
 };
 
 const dictionaries: Record<Lang, Record<string, string> | null> = { en: null, si, ta };

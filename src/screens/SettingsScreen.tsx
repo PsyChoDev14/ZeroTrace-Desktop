@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Settings, Shield, Globe, Terminal, ChevronRight, Check, RefreshCw, ExternalLink, Sun, Moon, Monitor, Languages } from 'lucide-react';
+import { Settings, Shield, Globe, Terminal, ChevronRight, Check, RefreshCw, ExternalLink, Sun, Moon, Monitor, Languages, Star, Lightbulb } from 'lucide-react';
+import { FeedbackKind } from '../components/FeedbackModal';
 import { AppSettings, DpiBypassMode } from '../types';
 import { checkForAppUpdate, AppUpdateInfo, CURRENT_APP_VERSION } from '../utils/updater';
 import { openExternalUrl } from '../utils/tauriBridge';
@@ -12,6 +13,7 @@ interface SettingsScreenProps {
   onOpenLogs?: () => void;
   onShowUpdateModal?: (info: AppUpdateInfo) => void;
   onLanguageChange: (lang: Lang) => void;
+  onFeedback: (kind: FeedbackKind) => void;
 }
 
 /**
@@ -38,6 +40,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onOpenLogs,
   onShowUpdateModal,
   onLanguageChange,
+  onFeedback,
 }) => {
   const [current, setCurrent] = useState<AppSettings>(settings);
   const [savedMessage, setSavedMessage] = useState(false);
@@ -405,6 +408,26 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <ExternalLink size={12} className="text-zt-text-faint group-hover:text-emerald-300" />
             </div>
           </button>
+
+          {([
+            { kind: 'rating', icon: <Star size={15} />, color: 'bg-amber-500/15 text-amber-400', title: t('Rate ZeroTrace'), sub: t('Tell us how it is working for you') },
+            { kind: 'feature', icon: <Lightbulb size={15} />, color: 'bg-blue-500/15 text-blue-400', title: t('Request a feature'), sub: t('Send your idea to the ZeroTrace team') },
+          ] as const).map(row => (
+            <button
+              key={row.kind}
+              onClick={() => onFeedback(row.kind)}
+              className="w-full px-3.5 py-3 flex items-center justify-between text-xs hover:bg-zt-surface-2 active:bg-zt-surface-2 transition-all cursor-pointer outline-none group text-left"
+            >
+              <div className="flex items-center gap-3">
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${row.color}`}>{row.icon}</div>
+                <div className="flex flex-col">
+                  <span className="font-semibold text-zt-text group-hover:text-zt-accent transition-colors">{row.title}</span>
+                  <span className="text-[11px] text-zt-text-muted mt-0.5">{row.sub}</span>
+                </div>
+              </div>
+              <ChevronRight size={13} className="text-zt-text-faint" />
+            </button>
+          ))}
 
           {/* Diagnostic Logs & Send Report */}
           {onOpenLogs && (

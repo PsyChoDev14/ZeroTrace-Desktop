@@ -1,17 +1,18 @@
 {
-  "version": "1.6.3",
-  "versionCode": 35,
-  "releaseDate": "2026-12-11",
+  "version": "1.7.0",
+  "versionCode": 36,
+  "releaseDate": "2026-12-18",
   "changelog": [
-    "Much lower GPU and battery use while connected: the connection dial no longer animates once you're connected",
-    "Lighter sign-in screen background"
+    "New: Request a Feature in Settings. Send us your idea on WhatsApp",
+    "New: Rate ZeroTrace in Settings. The app may also ask for a rating after you've used it for a while",
+    "Sinhala and Tamil included for the new screens"
   ],
   "windows": {
-    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.3/ZeroTrace_1.6.3_x64-setup.exe",
+    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.7.0/ZeroTrace_1.7.0_x64-setup.exe",
     "sha256": ""
   },
   "macos": {
-    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.6.3/ZeroTrace_1.6.3_aarch64.dmg",
+    "url": "https://github.com/PsyChoDev14/ZeroTrace-Desktop/releases/download/v1.7.0/ZeroTrace_1.7.0_aarch64.dmg",
     "sha256": ""
   }
 }

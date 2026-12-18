@@ -12,6 +12,8 @@ import { AddConfigModal } from './components/AddConfigModal';
 import { EditConfigModal } from './components/EditConfigModal';
 import { ShareModal } from './components/ShareModal';
 import { UpdateModal } from './components/UpdateModal';
+import { FeedbackKind, FeedbackModal } from './components/FeedbackModal';
+import { GOOD_SESSION_BYTES, GOOD_SESSION_SECONDS, recordGoodSession } from './utils/ratePrompt';
 import { AppSettings, DiagnosticLog, ProxyConfig, SubscriptionInfo, TrafficStats, UserProfile, VpnState } from './types';
 import { api, isTauri } from './utils/tauriBridge';
 import { Lang, getLang, setLang, t } from './i18n';
@@ -88,6 +90,23 @@ export function App() {
   const [sharingConfig, setSharingConfig] = useState<ProxyConfig | null>(null);
   const [isPingingAll, setIsPingingAll] = useState(false);
   const [availableUpdate, setAvailableUpdate] = useState<AppUpdateInfo | null>(null);
+
+  const [feedback, setFeedback] = useState<{ kind: FeedbackKind; prompted: boolean } | null>(null);
+
+  // One "good session" per connection: 10 minutes connected with real data received.
+  const sessionCountedRef = useRef(false);
+  useEffect(() => {
+    if (vpnState.status !== 'connected') {
+      sessionCountedRef.current = false;
+    } else if (
+      !sessionCountedRef.current &&
+      trafficStats.uptimeSeconds >= GOOD_SESSION_SECONDS &&
+      trafficStats.totalDownloaded >= GOOD_SESSION_BYTES
+    ) {
+      sessionCountedRef.current = true;
+      if (recordGoodSession()) setFeedback(f => f ?? { kind: 'rating', prompted: true });
+    }
+  }, [vpnState.status, trafficStats]);
 
   // Startup auto-connect guard
   const autoConnectFiredRef = useRef(false);
@@ -604,6 +623,7 @@ export function App() {
               onOpenLogs={handleOpenLogs}
               onShowUpdateModal={info => setAvailableUpdate(info)}
               onLanguageChange={handleLanguageChange}
+              onFeedback={kind => setFeedback({ kind, prompted: false })}
             />
           )}
 
@@ -672,6 +692,12 @@ export function App() {
         config={sharingConfig}
         isOpen={sharingConfig !== null}
         onClose={() => setSharingConfig(null)}
+      />
+
+      <FeedbackModal
+        kind={availableUpdate ? null : feedback?.kind ?? null}
+        prompted={feedback?.prompted}
+        onClose={() => setFeedback(null)}
       />
 
       <UpdateModal
